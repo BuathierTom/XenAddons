@@ -7,11 +7,11 @@
 [![Version](https://img.shields.io/modrinth/v/xenaddons?style=for-the-badge&logo=modrinth&logoColor=white&label=Version&color=E67E22)](https://modrinth.com/mod/xenaddons)
 [![Cosmetics Portal](https://img.shields.io/badge/Cosmetics-click_here-00AF5C?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.xenus.fr/login)
 
-**A Fabric mod for Minecraft 26.1.2, 26.2 and 26.3 focused on Hypixel SkyBlock QoL**
+**A Fabric mod for Minecraft 26.2 and 26.3 focused on Hypixel SkyBlock QoL**
 
 </div>
 
-XenAddons is a Fabric mod for Minecraft **26.1.2**, **26.2** and **26.3** focused on Hypixel SkyBlock quality-of-life features. Download the jar that matches your Minecraft version: every feature is available on all three.
+XenAddons is a Fabric mod for Minecraft **26.2** and **26.3** focused on Hypixel SkyBlock quality-of-life features. Download the jar that matches your Minecraft version: every feature is available on both.
 
 ## Main Commands
 
@@ -66,6 +66,7 @@ XenAddons is a Fabric mod for Minecraft **26.1.2**, **26.2** and **26.3** focuse
 - **Reminder Gate**: Reminds you when a lever is pulled in F7/M7 Phase 3 while your section's gate is still standing.
 - **SecretRoutes**: Renders dungeon routes, secrets, waypoints, and room helpers, with current and legacy route sets.
 - **Show Ultimate Enchant**: Marks a Terminator or Hyperion carrying a tracked ultimate enchant directly on its item slot, with a customizable label color.
+- **Storm Timer**: Live timer of the F7/M7 Storm phase that freezes when Goldor speaks, with an optional `Storm:` prefix, a color picker for the time, and the final time sent in chat.
 
 ### Category: SLAYER
 
