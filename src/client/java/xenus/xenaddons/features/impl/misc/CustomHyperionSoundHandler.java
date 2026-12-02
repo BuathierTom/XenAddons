@@ -87,9 +87,9 @@ public final class CustomHyperionSoundHandler {
         if (mc == null || mc.level == null || mc.player == null) return;
 
         Identifier soundId = resolveSoundId(module.sound.getValue());
-        var eventRef = BuiltInRegistries.SOUND_EVENT.get(soundId);
-        if (eventRef.isEmpty()) return;
-        SoundEvent event = eventRef.get().value();
+        SoundEvent event = BuiltInRegistries.SOUND_EVENT.get(soundId)
+                .map(holder -> holder.value())
+                .orElseGet(() -> SoundEvent.createVariableRangeEvent(soundId));
 
         float volume = (float) module.volume.getValue().doubleValue();
         float effectiveVolume = Math.min(MAX_EFFECTIVE_VOLUME, volume * VOLUME_BOOST);
@@ -113,6 +113,7 @@ public final class CustomHyperionSoundHandler {
             case "Sculk Hit" -> Identifier.fromNamespaceAndPath("minecraft", "block.sculk_catalyst.hit");
             case "Ender Chest" -> Identifier.fromNamespaceAndPath("minecraft", "block.ender_chest.close");
             case "Iron Xylophone" -> Identifier.fromNamespaceAndPath("minecraft", "block.note_block.iron_xylophone");
+            case "Hypeeeeeee" -> Identifier.fromNamespaceAndPath("xenaddons", "hyperion.hype");
             default -> {
                 Identifier parsed = Identifier.tryParse(selected);
                 yield parsed != null ? parsed : Identifier.fromNamespaceAndPath("minecraft", "block.note_block.iron_xylophone");

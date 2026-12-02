@@ -21,7 +21,8 @@ public class CustomHyperionSoundModule extends Module {
                     "Totem Use",
                     "Sculk Hit",
                     "Ender Chest",
-                    "Iron Xylophone"
+                    "Iron Xylophone",
+                    "Hypeeeeeee"
             )
     );
     public final NumberSetting volume = new NumberSetting("Volume", 1.0, 0.0, 2.0, 0.1);
