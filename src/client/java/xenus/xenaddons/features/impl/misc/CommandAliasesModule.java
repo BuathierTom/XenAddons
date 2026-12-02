@@ -175,7 +175,7 @@ public class CommandAliasesModule extends Module {
     }
     
     private static void executeLsb() {
-        new Thread(() -> {
+        Thread.startVirtualThread(() -> {
             try {
                 // l -> /l
                 if (Minecraft.getInstance().player != null) 
@@ -186,11 +186,11 @@ public class CommandAliasesModule extends Module {
                 if (Minecraft.getInstance().player != null) 
                     Minecraft.getInstance().player.connection.sendCommand("play sb");
             } catch (Exception e) {}
-        }).start();
+        });
     }
     
     private static void executeLd() {
-         new Thread(() -> {
+        Thread.startVirtualThread(() -> {
             try {
                 if (Minecraft.getInstance().player != null) 
                     Minecraft.getInstance().player.connection.sendCommand("l");
@@ -205,6 +205,6 @@ public class CommandAliasesModule extends Module {
                 if (Minecraft.getInstance().player != null) 
                     Minecraft.getInstance().player.connection.sendCommand("warp dh");
             } catch (Exception e) {}
-        }).start();
+        });
     }
 }

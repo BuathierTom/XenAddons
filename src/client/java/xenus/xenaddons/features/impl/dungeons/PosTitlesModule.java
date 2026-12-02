@@ -24,7 +24,9 @@ public class PosTitlesModule extends Module {
 
     private final Map<String, Map<String, Boolean>> lastLocations = new HashMap<>();
     private final Pattern CHAT_PATTERN = Pattern.compile("Party > (\\[.+?\\] )?(.+?): (.+)");
-    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(
+        Thread.ofPlatform().name("XenAddons-PosTitles").daemon().factory()
+    );
 
     // Custom HUD Rendering
     private String currentTitle = null;

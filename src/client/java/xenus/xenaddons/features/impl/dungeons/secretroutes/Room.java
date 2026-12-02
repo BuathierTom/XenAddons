@@ -117,7 +117,7 @@ public class Room {
         arrays.clear();
         closest = null;
 
-        new Thread(() -> {
+        Thread.ofVirtual().name("XenAddons-SecretRoutes").start(() -> {
             try {
                 if (DungeonScanner.currentRoom == null || DungeonScanner.currentRoom.getName() == null) {
                     System.out.println("[Room] Cannot load data: Current room is null");
@@ -195,7 +195,7 @@ public class Room {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }, "XenAddons-SecretRoutes").start();
+        });
     }
 
     private static boolean useOldRoutes() {
