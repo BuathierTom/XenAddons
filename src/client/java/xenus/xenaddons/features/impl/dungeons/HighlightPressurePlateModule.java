@@ -33,7 +33,7 @@ public class HighlightPressurePlateModule extends Module {
         if (!state.is(Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE)) return;
         if (state.getValue(WeightedPressurePlateBlock.POWER) <= 0) return;
 
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         if (camera == null) return;
         Vec3 cameraPos = XenCameraCompat.getPos(camera);
 

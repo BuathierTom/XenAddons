@@ -57,7 +57,7 @@ public class HotspotHighlightModule extends Module {
         if (!showOutline.getValue() && !showSurface.getValue()) return;
         if (mc.level == null || mc.gameRenderer == null) return;
 
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         if (camera == null) return;
         Vec3 cameraPos = XenCameraCompat.getPos(camera);
 

@@ -26,7 +26,7 @@ public class AutoPetRuleTitleModule extends Module {
 
         hudElement("AutoPet / Loadout Title", this::renderNotification)
             .enabledWhen(() -> isEnabled() || isLoadoutTitleEnabled())
-            .visibleWhen(() -> HudState.PET_NOTIFICATION.isActive() && !mc.options.hideGui)
+            .visibleWhen(() -> HudState.PET_NOTIFICATION.isActive() && !mc.gui.hud.isHidden())
             .centered()
             .defaults(HudElement.CENTER, 250.0f, 2.5f);
     }

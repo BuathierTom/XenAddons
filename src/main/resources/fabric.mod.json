@@ -3,7 +3,7 @@
 	"id": "xenaddons",
 	"version": "${version}",
 	"name": "XenAddons",
-	"description": "XenusAddons is a Fabric mod for Minecraft 26.1.2, mostly designed to get features forgotten in 1.8.9",
+	"description": "XenusAddons is a Fabric mod for Minecraft 26.2 and 26.3, mostly designed to get features forgotten in 1.8.9",
 	"authors": [
 		"Xenus"
 	],

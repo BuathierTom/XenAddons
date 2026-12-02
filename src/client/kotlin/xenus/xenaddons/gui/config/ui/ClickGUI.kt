@@ -207,7 +207,7 @@ object ClickGUI : Screen(Component.literal("MouseButtonEvent GUI")) {
     override fun onClose() {
         ConfigManager.saveConfig(true)
         closeListeners.forEach { it() }
-        Minecraft.getInstance().setScreen(null)
+        Minecraft.getInstance().gui.setScreen(null)
     }
 
     fun updateTooltip(description: String) {
@@ -432,7 +432,7 @@ object ClickGUI : Screen(Component.literal("MouseButtonEvent GUI")) {
             if (isHoveringHudButton(mouseX, mouseY)) {
                 if (button == 0) {
                     val mc = Minecraft.getInstance()
-                    mc.setScreen(HudEditorScreen(mc.screen))
+                    mc.gui.setScreen(HudEditorScreen(mc.gui.screen()))
                     return true
                 }
                 return false

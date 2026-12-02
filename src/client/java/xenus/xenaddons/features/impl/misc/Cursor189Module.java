@@ -23,7 +23,7 @@ public class Cursor189Module extends Module {
         this.registerSetting(hardInDungeonsOnly);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            Screen current = client.screen;
+            Screen current = client.gui.screen();
 
             if (!this.isEnabled()) {
                 lastScreen = current;
@@ -75,7 +75,7 @@ public class Cursor189Module extends Module {
         if (client == null || client.getWindow() == null || !isFeatureEnabled()) return;
         if (isHardDungeonModeActive(client)) return;
         if (!isLegacyInventoryCursorActive()) return;
-        if (!(client.screen instanceof InventoryScreen)) return;
+        if (!(client.gui.screen() instanceof InventoryScreen)) return;
 
         double[] cursor = XenInputCompat.cursorPos();
         rememberedX = clamp(cursor[0], 0.0, client.getWindow().getScreenWidth() - 1.0);
@@ -84,7 +84,7 @@ public class Cursor189Module extends Module {
 
     @Override
     public void onDisable() {
-        lastScreen = mc.screen;
+        lastScreen = mc.gui.screen();
         wasCursorVisible = false;
     }
 

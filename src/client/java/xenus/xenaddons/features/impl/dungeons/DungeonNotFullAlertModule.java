@@ -63,8 +63,8 @@ public class DungeonNotFullAlertModule extends Module {
             if (players <= 0 || players >= 5) return;
 
             if (mc.gui != null) {
-                mc.gui.setTitle(Component.literal("§cNot 5/5!"));
-                mc.gui.setTimes(10, 40, 10);
+                mc.gui.hud.setTitle(Component.literal("§cNot 5/5!"));
+                mc.gui.hud.setTimes(10, 40, 10);
             }
 
             ChatUtils.warning("Dungeon not full (" + players + "/5)!");

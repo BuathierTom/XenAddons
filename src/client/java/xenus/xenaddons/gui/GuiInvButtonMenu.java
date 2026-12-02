@@ -43,13 +43,13 @@ public class GuiInvButtonMenu extends Screen {
 
         menuButtons.add(new MenuButton(centerX, startY, btnWidth, BTN_H, "Configuration", () -> {
             if (this.minecraft != null) {
-                this.minecraft.setScreen(new GuiInvButtonConfig(this));
+                this.minecraft.gui.setScreen(new GuiInvButtonConfig(this));
             }
         }));
 
         menuButtons.add(new MenuButton(centerX, startY + BTN_H + BTN_GAP, btnWidth, BTN_H, "Edit Buttons", () -> {
             if (this.minecraft != null) {
-                this.minecraft.setScreen(new GuiInvButtonEditor(this));
+                this.minecraft.gui.setScreen(new GuiInvButtonEditor(this));
             }
         }));
 

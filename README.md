@@ -7,7 +7,7 @@
 [![GitHub Version](https://img.shields.io/badge/GitHub-v1.5.0-E67E22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BuathierTom/XenAddons/releases)
 [![Cosmetics Portal](https://img.shields.io/badge/Cosmetics-Portal-00AF5C?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.xenus.fr/login)
 
-### A Fabric mod for Minecraft 26.1.2, 26.2 and 26.3 focused on Hypixel SkyBlock QoL
+### A Fabric mod for Minecraft 26.2 and 26.3 focused on Hypixel SkyBlock QoL
 
 </div>
 
@@ -107,6 +107,6 @@ hidden from `/xa` autocompletion:
 ```bash
 vim ~/.devauth/config.toml
 
-./gradlew :26.1.2:runClient
-./gradlew :26.1.2:runClient -P devauth_account=<pseudo>
+./gradlew :26.2:runClient
+./gradlew :26.2:runClient -P devauth_account=<pseudo>
 ```

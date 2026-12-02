@@ -58,7 +58,7 @@ public class MixinChatScreenCopyChat {
         Minecraft mc = Minecraft.getInstance();
         if (mc.gui == null) return;
 
-        ChatComponent chatHud = mc.gui.getChat();
+        ChatComponent chatHud = mc.gui.hud.getChat();
 
         double chatX = XenChatHudCompat.toChatLineX(chatHud, click.x());
         double chatY = XenChatHudCompat.toChatLineY(chatHud, click.y());

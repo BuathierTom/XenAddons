@@ -9,12 +9,12 @@ public final class XenPlayerListCompat {
     private XenPlayerListCompat() {}
 
     public static Component getHeader(Minecraft client) {
-        PlayerTabOverlay playerListHud = client.gui.getTabList();
+        PlayerTabOverlay playerListHud = client.gui.hud.getTabList();
         return ((AccessorPlayerListHud) playerListHud).getHeader();
     }
 
     public static Component getFooter(Minecraft client) {
-        PlayerTabOverlay playerListHud = client.gui.getTabList();
+        PlayerTabOverlay playerListHud = client.gui.hud.getTabList();
         return ((AccessorPlayerListHud) playerListHud).getFooter();
     }
 }

@@ -285,7 +285,7 @@ public class SpotifyOverlayModule extends Module {
         Vector2f localMouse = toDisplaySpace(mc.mouseHandler.getScaledXPos(mc.getWindow()), mc.mouseHandler.getScaledYPos(mc.getWindow()));
         float localMouseX = localMouse.x;
         float localMouseY = localMouse.y;
-        boolean canHover = interactive && isInteractiveScreen(mc.screen);
+        boolean canHover = interactive && isInteractiveScreen(mc.gui.screen());
 
         float middleX = (BETTER_DISPLAY_WIDTH / 2.0f) + 2.0f;
         addControlIcon(
@@ -440,7 +440,7 @@ public class SpotifyOverlayModule extends Module {
 
     public boolean onMouseClicked(double mouseX, double mouseY, int button) {
         if (!shouldRenderInGameHud()
-            || !isInteractiveScreen(mc.screen)
+            || !isInteractiveScreen(mc.gui.screen())
             || !isBetterDisplayEnabled()
             || !displayBoundsValid
             || button != 0) {
@@ -487,13 +487,13 @@ public class SpotifyOverlayModule extends Module {
         if (!isEnabled()
             || mc.level == null
             || mc.player == null
-            || mc.options.hideGui
-            || mc.getOverlay() != null) {
+            || mc.gui.hud.isHidden()
+            || mc.gui.overlay() != null) {
             return false;
         }
 
-        return !(mc.screen instanceof LevelLoadingScreen)
-            && !(mc.screen instanceof ProgressScreen);
+        return !(mc.gui.screen() instanceof LevelLoadingScreen)
+            && !(mc.gui.screen() instanceof ProgressScreen);
     }
 
     public static boolean isInteractiveScreen(Screen screen) {

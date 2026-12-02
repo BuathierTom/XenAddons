@@ -24,7 +24,7 @@ public class CompactPotionMessageModule extends Module {
 
                 Minecraft client = Minecraft.getInstance();
                 if (client.gui != null) {
-                    client.gui.getChat().addClientSystemMessage(compacted);
+                    client.gui.hud.getChat().addClientSystemMessage(compacted);
                 }
                 return false;
             });
@@ -38,7 +38,7 @@ public class CompactPotionMessageModule extends Module {
 
                 Minecraft client = Minecraft.getInstance();
                 if (client.gui != null) {
-                    client.gui.getChat().addClientSystemMessage(compacted);
+                    client.gui.hud.getChat().addClientSystemMessage(compacted);
                 }
                 return false;
             });

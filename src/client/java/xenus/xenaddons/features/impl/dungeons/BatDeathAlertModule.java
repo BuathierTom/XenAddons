@@ -37,7 +37,7 @@ public class BatDeathAlertModule extends Module {
         lastAlertAt = now;
 
         if (client.gui == null) return;
-        client.gui.setTitle(Component.literal("§cBat Dead!"));
-        client.gui.setTimes(5, 20, 5);
+        client.gui.hud.setTitle(Component.literal("§cBat Dead!"));
+        client.gui.hud.setTimes(5, 20, 5);
     }
 }

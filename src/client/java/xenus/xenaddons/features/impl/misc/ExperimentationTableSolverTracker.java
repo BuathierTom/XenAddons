@@ -45,7 +45,7 @@ public final class ExperimentationTableSolverTracker {
     private static void onTick(Minecraft client) {
         if (!ExperimentationTableSolverModule.isActive()) return;
         if (client == null || client.player == null) return;
-        if (!(client.screen instanceof AbstractContainerScreen<?> screen)) {
+        if (!(client.gui.screen() instanceof AbstractContainerScreen<?> screen)) {
             reset();
             return;
         }

@@ -16,7 +16,7 @@ data class XenRenderContext(
             return XenRenderContext(
                 context.poseStack(),
                 context.submitNodeCollector(),
-                Minecraft.getInstance().gameRenderer.getMainCamera()
+                Minecraft.getInstance().gameRenderer.mainCamera()
             )
         }
     }

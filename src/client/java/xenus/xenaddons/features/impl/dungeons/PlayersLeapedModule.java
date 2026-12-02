@@ -139,8 +139,8 @@ public class PlayersLeapedModule extends Module {
     private void showComplete() {
         String text = completeText.getValue();
         if (text == null || text.isBlank()) text = DEFAULT_COMPLETE_TEXT;
-        mc.gui.setTitle(Component.literal(text.replace('&', '§')));
-        mc.gui.setTimes(0, TITLE_TICKS, 0);
+        mc.gui.hud.setTitle(Component.literal(text.replace('&', '§')));
+        mc.gui.hud.setTimes(0, TITLE_TICKS, 0);
         playCompleteSound();
     }
 

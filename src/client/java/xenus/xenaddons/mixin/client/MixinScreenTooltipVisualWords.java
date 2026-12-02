@@ -77,8 +77,8 @@ public class MixinScreenTooltipVisualWords {
     }
 
     private static boolean isPartyFinderScreen(Minecraft client) {
-        if (client == null || client.screen == null || client.screen.getTitle() == null) return false;
-        return "Party Finder".equals(client.screen.getTitle().getString());
+        if (client == null || client.gui.screen() == null || client.gui.screen().getTitle() == null) return false;
+        return "Party Finder".equals(client.gui.screen().getTitle().getString());
     }
 
     private static void addBazaarLine(List<Component> tooltip, String label, Double price, int multiplier) {

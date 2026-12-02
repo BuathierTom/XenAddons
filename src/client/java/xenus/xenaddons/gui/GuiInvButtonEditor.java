@@ -1287,7 +1287,7 @@ public class GuiInvButtonEditor extends Screen {
     @Override
     public void onClose() {
         XenAddons.save();
-        if (parent != null) minecraft.setScreen(parent);
+        if (parent != null) minecraft.gui.setScreen(parent);
         else super.onClose();
     }
 

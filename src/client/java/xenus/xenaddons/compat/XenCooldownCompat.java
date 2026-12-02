@@ -29,20 +29,20 @@ public final class XenCooldownCompat {
     }
 
     public static void renderDrawItemBackground(GuiGraphicsExtractor context, ItemStack stack, int x, int y) {
-        CooldownItemsTracker.renderBackground(context, stack, x, y, Minecraft.getInstance().screen != null);
+        CooldownItemsTracker.renderBackground(context, stack, x, y, Minecraft.getInstance().gui.screen() != null);
     }
 
     public static void renderDrawItemText(GuiGraphicsExtractor context, ItemStack stack, int x, int y) {
         Minecraft client = Minecraft.getInstance();
-        CooldownItemsTracker.renderText(context, client.font, stack, x, y, client.screen != null);
+        CooldownItemsTracker.renderText(context, client.font, stack, x, y, client.gui.screen() != null);
     }
 
     public static void renderStackOverlayBackground(GuiGraphicsExtractor context, ItemStack stack, int x, int y) {
-        CooldownItemsTracker.renderBackground(context, stack, x, y, Minecraft.getInstance().screen != null);
+        CooldownItemsTracker.renderBackground(context, stack, x, y, Minecraft.getInstance().gui.screen() != null);
     }
 
     public static void renderStackOverlayText(GuiGraphicsExtractor context, Font textRenderer, ItemStack stack, int x, int y) {
-        CooldownItemsTracker.renderText(context, textRenderer, stack, x, y, Minecraft.getInstance().screen != null);
+        CooldownItemsTracker.renderText(context, textRenderer, stack, x, y, Minecraft.getInstance().gui.screen() != null);
     }
 
     private static void renderSuperpairsOverlay(GuiGraphicsExtractor context, Slot slot) {

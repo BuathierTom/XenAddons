@@ -30,7 +30,7 @@ public final class AnotherRenderingUtil {
     private static final RenderPipeline SEE_THROUGH_PIPELINE = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
             .withLocation(id("secret_routes/see_through"))
-            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR).withPrimitiveTopology(com.mojang.blaze3d.PrimitiveTopology.QUADS)
             .withDepthStencilState(Optional.empty())
             .withCull(false)
             .build()
@@ -43,7 +43,7 @@ public final class AnotherRenderingUtil {
     private static final RenderPipeline NORMAL_PIPELINE = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.DEBUG_FILLED_SNIPPET)
             .withLocation(id("secret_routes/normal"))
-            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR).withPrimitiveTopology(com.mojang.blaze3d.PrimitiveTopology.QUADS)
             .withCull(false)
             .build()
     );
@@ -55,7 +55,7 @@ public final class AnotherRenderingUtil {
     private static final RenderPipeline CURSOR_LINE_PIPELINE = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
             .withLocation(id("secret_routes/cursor_line"))
-            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH, VertexFormat.Mode.LINES)
+            .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH).withPrimitiveTopology(com.mojang.blaze3d.PrimitiveTopology.LINES)
             .withDepthStencilState(Optional.empty())
             .build()
     );
@@ -90,7 +90,7 @@ public final class AnotherRenderingUtil {
         }
 
         PoseStack poseStack = context.poseStack();
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
         Vec3 cameraPosition = camera.position();
         OrderedSubmitNodeCollector collector = context.submitNodeCollector();
 

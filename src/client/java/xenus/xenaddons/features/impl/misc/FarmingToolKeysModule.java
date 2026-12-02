@@ -145,7 +145,7 @@ public class FarmingToolKeysModule extends Module {
 
     private boolean computeActive() {
         if (!this.isEnabled()) return false;
-        if (mc.player == null || mc.level == null || mc.screen != null) return false;
+        if (mc.player == null || mc.level == null || mc.gui.screen() != null) return false;
         if (!GardenUtils.inGarden()) return false;
 
         return isHoldingFarmingTool();

@@ -34,7 +34,7 @@ public class BazaarAHQuickSearchModule extends Module {
                 wasPressed = false;
                 return;
             }
-            if (!(client.screen instanceof AbstractContainerScreen<?> handled)) {
+            if (!(client.gui.screen() instanceof AbstractContainerScreen<?> handled)) {
                 wasPressed = false;
                 return;
             }

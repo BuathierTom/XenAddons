@@ -2,48 +2,10 @@ plugins {
     id("dev.kikugie.stonecutter")
 }
 
-stonecutter active "26.1.2"
+stonecutter active "26.2"
 
 stonecutter parameters {
-    val gui = current.parsed >= "26.2"
     val sdl = current.parsed >= "26.3"
-
-    replacements.string(gui) {
-        replace("Minecraft.getInstance().screen", "Minecraft.getInstance().gui.screen()")
-        replace("client.screen", "client.gui.screen()")
-        replace("mc.screen", "mc.gui.screen()")
-        replace("Minecraft.getInstance().setScreen(", "Minecraft.getInstance().gui.setScreen(")
-        replace("client.setScreen(", "client.gui.setScreen(")
-        replace("minecraft.setScreen(", "minecraft.gui.setScreen(")
-        replace("mc.setScreen(", "mc.gui.setScreen(")
-        replace("gameRenderer.getMainCamera()", "gameRenderer.mainCamera()")
-        replace("new XenNvgSpecialElementRenderer(context.bufferSource())", "new XenNvgSpecialElementRenderer()")
-        replace("import net.minecraft.client.gui.Gui;", "import net.minecraft.client.gui.Hud;")
-        replace("@Mixin(Gui.class)", "@Mixin(Hud.class)")
-        replace(".gui.getChat()", ".gui.hud.getChat()")
-        replace(".gui.getTabList()", ".gui.hud.getTabList()")
-        replace(".gui.setTitle(", ".gui.hud.setTitle(")
-        replace(".gui.setTimes(", ".gui.hud.setTimes(")
-        replace("mc.options.hideGui", "mc.gui.hud.isHidden()")
-        replace("client.getOverlay()", "client.gui.overlay()")
-        replace("mc.getOverlay()", "mc.gui.overlay()")
-        replace("minecraft.getMainRenderTarget()", "minecraft.gameRenderer.mainRenderTarget()")
-        replace("Blocks.BLUE_TERRACOTTA", "Blocks.DYED_TERRACOTTA.blue()")
-    }
-
-    listOf(
-        (gui && !sdl) to "com.mojang.blaze3d.PrimitiveTopology",
-        sdl to "com.mojang.renderpearl.api.pipeline.PrimitiveTopology",
-    ).forEach { (enabled, topology) ->
-        replacements.regex(enabled) {
-            replace(
-                "\\.withVertexFormat\\(([\\w.]+), VertexFormat\\.Mode\\.(\\w+)\\)",
-                ".withVertexBinding(0, \$1).withPrimitiveTopology($topology.\$2)",
-                "\\.withVertexBinding\\(0, ([\\w.]+)\\)\\.withPrimitiveTopology\\(${Regex.escape(topology)}\\.(\\w+)\\)",
-                ".withVertexFormat(\$1, VertexFormat.Mode.\$2)",
-            )
-        }
-    }
 
     replacements.string(sdl) {
         replace("com.mojang.blaze3d.opengl.", "com.mojang.renderpearl.backend.opengl.")

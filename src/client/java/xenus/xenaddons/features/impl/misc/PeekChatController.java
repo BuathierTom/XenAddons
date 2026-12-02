@@ -18,7 +18,7 @@ public final class PeekChatController {
                 && client != null
                 && client.player != null
                 && client.gui != null
-                && client.screen == null;
+                && client.gui.screen() == null;
     }
 
     public static boolean shouldUseFocusedHeight(Minecraft client) {
@@ -29,9 +29,9 @@ public final class PeekChatController {
         boolean wasHeld = peekHeld;
         peekHeld = false;
         if (!wasHeld || client == null || client.gui == null) return;
-        if (client.screen instanceof ChatScreen) return;
+        if (client.gui.screen() instanceof ChatScreen) return;
 
-        ChatComponent chatHud = client.gui.getChat();
+        ChatComponent chatHud = client.gui.hud.getChat();
         if (chatHud != null) {
             chatHud.resetChatScroll();
         }

@@ -388,7 +388,7 @@ public class GuiInvButtonConfig extends Screen {
     @Override
     public void onClose() {
         XenAddons.save();
-        if (this.minecraft != null) this.minecraft.setScreen(parent);
+        if (this.minecraft != null) this.minecraft.gui.setScreen(parent);
     }
 
     interface BooleanSupplier { boolean get(); }

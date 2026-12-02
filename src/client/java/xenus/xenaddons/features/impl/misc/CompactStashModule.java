@@ -115,7 +115,7 @@ public class CompactStashModule extends Module {
     private void removeLeadingBlanks(long now) {
         if (recentBlanks <= 0 || now - lastBlankAt > BLANK_WINDOW_MS) return;
 
-        ChatComponent chat = mc.gui.getChat();
+        ChatComponent chat = mc.gui.hud.getChat();
         List<GuiMessage> messages = XenChatHudCompat.getMessages(chat);
         int removed = 0;
         while (removed < recentBlanks && !messages.isEmpty() && messages.get(0).content().getString().isBlank()) {
@@ -131,7 +131,7 @@ public class CompactStashModule extends Module {
         Component line = Component.literal(prefix + main(type) + body).withStyle(style -> style
             .withClickEvent(new ClickEvent.RunCommand(PICKUP_COMMAND))
             .withHoverEvent(new HoverEvent.ShowText(Component.literal("§eClick to run " + PICKUP_COMMAND))));
-        mc.gui.getChat().addClientSystemMessage(line);
+        mc.gui.hud.getChat().addClientSystemMessage(line);
     }
 
     private static String main(String type) {

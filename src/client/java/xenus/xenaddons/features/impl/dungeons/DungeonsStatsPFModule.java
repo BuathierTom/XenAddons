@@ -527,7 +527,7 @@ public class DungeonsStatsPFModule extends Module {
         if (mc == null || text == null) return;
         mc.execute(() -> {
             if (mc.gui != null) {
-                mc.gui.getChat().addClientSystemMessage(text);
+                mc.gui.hud.getChat().addClientSystemMessage(text);
             }
         });
     }

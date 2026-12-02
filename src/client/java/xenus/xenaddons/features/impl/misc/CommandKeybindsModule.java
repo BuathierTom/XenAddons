@@ -31,7 +31,7 @@ public class CommandKeybindsModule extends Module {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || !this.isEnabled()) return;
             
-            boolean allowTrigger = client.screen == null;
+            boolean allowTrigger = client.gui.screen() == null;
             
             wardP = checkKey(wardrobe, "/wardrobe", wardP, allowTrigger);
             equipP = checkKey(equipment, "/equipment", equipP, allowTrigger);

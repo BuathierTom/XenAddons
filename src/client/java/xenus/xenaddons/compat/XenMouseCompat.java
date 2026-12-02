@@ -16,7 +16,7 @@ public final class XenMouseCompat {
     public static boolean handleSpotifyOverlayClick(Minecraft client, long window, MouseButtonInfo input, int action) {
         if (window != client.getWindow().handle()) return false;
         if (action != InputConstants.PRESS) return false;
-        if (client.getOverlay() != null || !SpotifyOverlayModule.isInteractiveScreen(client.screen)) return false;
+        if (client.gui.overlay() != null || !SpotifyOverlayModule.isInteractiveScreen(client.gui.screen())) return false;
 
         SpotifyOverlayModule module = ModuleManager.getModule(SpotifyOverlayModule.class);
         if (module == null) return false;
@@ -32,13 +32,13 @@ public final class XenMouseCompat {
     public static boolean handlePeekChatScroll(Minecraft client, long window, double vertical) {
         if (!PeekChatController.shouldRenderPeek(client)) return false;
         if (window != client.getWindow().handle()) return false;
-        if (client.getOverlay() != null) return false;
+        if (client.gui.overlay() != null) return false;
 
         client.getFramerateLimitTracker().onInputReceived();
 
         int scrollAmount = getScrollAmount(client, vertical);
         if (scrollAmount != 0) {
-            client.gui.getChat().scrollChat(scrollAmount);
+            client.gui.hud.getChat().scrollChat(scrollAmount);
         }
 
         return true;

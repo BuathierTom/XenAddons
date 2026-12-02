@@ -25,9 +25,9 @@ public final class MusicCaptureManager {
     }
 
     public static void update(Minecraft minecraft) {
-        if (!RenderSystem.isOnRenderThread() || minecraft == null || minecraft.getMainRenderTarget() == null) return;
+        if (!RenderSystem.isOnRenderThread() || minecraft == null || minecraft.gameRenderer.mainRenderTarget() == null) return;
 
-        GpuTexture screenTexture = minecraft.getMainRenderTarget().getColorTexture();
+        GpuTexture screenTexture = minecraft.gameRenderer.mainRenderTarget().getColorTexture();
         if (screenTexture == null || screenTexture.isClosed()) return;
 
         int width = screenTexture.getWidth(0);

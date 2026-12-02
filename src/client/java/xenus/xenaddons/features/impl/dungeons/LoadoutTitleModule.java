@@ -100,7 +100,7 @@ public class LoadoutTitleModule extends Module {
     }
 
     public static boolean isInLoadoutsMenu() {
-        Screen screen = Minecraft.getInstance().screen;
+        Screen screen = Minecraft.getInstance().gui.screen();
         return screen instanceof AbstractContainerScreen<?> container && isLoadoutsScreen(container);
     }
 

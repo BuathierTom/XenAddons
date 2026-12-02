@@ -265,6 +265,6 @@ object ConfigManager {
     @JvmStatic
     fun openConfig() {
         rebuildFromXenModules()
-        Minecraft.getInstance().setScreen(ClickGUI)
+        Minecraft.getInstance().gui.setScreen(ClickGUI)
     }
 }

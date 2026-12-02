@@ -35,7 +35,7 @@ public class XenAddonsClient implements ClientModInitializer {
 		xenus.xenaddons.hud.HudManager.init();
 
 		MusicRenderPipelines.init();
-		PictureInPictureRendererRegistry.register(context -> new XenNvgSpecialElementRenderer(context.bufferSource()));
+		PictureInPictureRendererRegistry.register(context -> new XenNvgSpecialElementRenderer());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
 			MusicMsdfFontManager.close();
 			MusicCaptureManager.cleanup();
@@ -288,13 +288,13 @@ public class XenAddonsClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (openMenuNextTick) {
 				openMenuNextTick = false;
-				client.setScreen(new GuiInvButtonMenu());
+				client.gui.setScreen(new GuiInvButtonMenu());
 			}
 			if (openEditorNextTick) {
 				openEditorNextTick = false;
-				var hudEditor = KotlinGuiBridge.createHudEditorScreen(client.screen);
+				var hudEditor = KotlinGuiBridge.createHudEditorScreen(client.gui.screen());
 				if (hudEditor != null) {
-					client.setScreen(hudEditor);
+					client.gui.setScreen(hudEditor);
 				}
 			}
 			if (openClickGUINextTick) {

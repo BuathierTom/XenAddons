@@ -34,7 +34,7 @@ public class PeekChatModule extends Module {
 
     private boolean shouldPeek(Minecraft client) {
         if (client == null || !this.isEnabled()) return false;
-        if (client.player == null || client.gui == null || client.screen != null) return false;
+        if (client.player == null || client.gui == null || client.gui.screen() != null) return false;
         return isKeyPressed(peekKey.getKey());
     }
 

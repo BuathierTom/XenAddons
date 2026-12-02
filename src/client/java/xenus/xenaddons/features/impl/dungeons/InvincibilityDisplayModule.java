@@ -192,7 +192,7 @@ public class InvincibilityDisplayModule extends Module {
 
     private void scanPhoenix() {
         List<ItemStack> stacks = new ArrayList<>();
-        if (mc.screen instanceof AbstractContainerScreen<?> screen
+        if (mc.gui.screen() instanceof AbstractContainerScreen<?> screen
             && PETS_MENU_PATTERN.matcher(strip(screen.getTitle().getString()).strip()).matches()) {
             for (Slot slot : screen.getMenu().slots) stacks.add(slot.getItem());
         }

@@ -54,7 +54,7 @@ public class BlockUtils {
 
     public static Triple<Integer, Integer, Integer> playerToWorld(int worldX, int worldY, int worldZ) {
         Minecraft mc = Minecraft.getInstance();
-        Vec3 cameraPos = XenCameraCompat.getPos(mc.gameRenderer.getMainCamera());
+        Vec3 cameraPos = XenCameraCompat.getPos(mc.gameRenderer.mainCamera());
         int playerX = (int) cameraPos.x;
         int playerY = (int) cameraPos.y;
         int playerZ = (int) cameraPos.z;

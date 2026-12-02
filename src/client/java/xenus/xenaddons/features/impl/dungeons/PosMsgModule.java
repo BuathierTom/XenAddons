@@ -82,7 +82,7 @@ public class PosMsgModule extends Module {
         if (!DungeonUtils.inDungeon()) return;
         if (mc.player == null || mc.level == null || mc.gameRenderer == null) return;
 
-        Camera camera = mc.gameRenderer.getMainCamera();
+        Camera camera = mc.gameRenderer.mainCamera();
         if (camera == null) return;
         Vec3 cameraPos = XenCameraCompat.getPos(camera);
 

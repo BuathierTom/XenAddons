@@ -12,8 +12,8 @@ public class EditHudModule extends Module {
 
     @Override
     public void onClick() {
-        if (mc.screen == null) return;
-        var hudEditor = KotlinGuiBridge.createHudEditorScreen(mc.screen);
-        if (hudEditor != null) mc.setScreen(hudEditor);
+        if (mc.gui.screen() == null) return;
+        var hudEditor = KotlinGuiBridge.createHudEditorScreen(mc.gui.screen());
+        if (hudEditor != null) mc.gui.setScreen(hudEditor);
     }
 }

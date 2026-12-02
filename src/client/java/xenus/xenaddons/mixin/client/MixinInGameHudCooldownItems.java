@@ -1,7 +1,7 @@
 package xenus.xenaddons.mixin.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xenus.xenaddons.compat.XenHudCompat;
 
-@Mixin(Gui.class)
+@Mixin(Hud.class)
 public class MixinInGameHudCooldownItems {
 
     @Inject(

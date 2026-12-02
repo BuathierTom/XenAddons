@@ -124,7 +124,7 @@ open class HudEditorScreen(private val parent: Screen?) : Screen(Component.liter
 
     override fun onClose() {
         ConfigManager.save()
-        Minecraft.getInstance().setScreen(parent)
+        Minecraft.getInstance().gui.setScreen(parent)
     }
 
     override fun removed() {

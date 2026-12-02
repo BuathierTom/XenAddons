@@ -3,7 +3,7 @@ package xenus.xenaddons.mixin.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ChatComponent;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.DeltaTracker;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xenus.xenaddons.compat.XenChatHudCompat;
 
-@Mixin(Gui.class)
+@Mixin(Hud.class)
 public abstract class MixinInGameHudPeekChat {
     @Shadow @Final private Minecraft minecraft;
     @Shadow @Final private ChatComponent chat;
