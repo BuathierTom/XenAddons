@@ -52,6 +52,7 @@ public class ModuleManager {
         modules.add(new xenus.xenaddons.features.impl.dungeons.ShowUltimateEnchantModule());
         modules.add(new xenus.xenaddons.features.impl.dungeons.MuteBarkRuneModule());
         modules.add(new xenus.xenaddons.features.impl.dungeons.HighlightPressurePlateModule());
+        modules.add(new xenus.xenaddons.features.impl.dungeons.StormTimerModule());
         
         modules.add(new xenus.xenaddons.features.impl.slayer.SlayerBossHudModule());
         modules.add(new xenus.xenaddons.features.impl.slayer.SlayerBossAlertModule());
