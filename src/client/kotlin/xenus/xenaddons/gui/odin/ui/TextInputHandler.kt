@@ -5,6 +5,7 @@ import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.util.StringUtil
 import com.mojang.blaze3d.platform.InputConstants
+import xenus.xenaddons.compat.XenInputCompat
 import xenus.xenaddons.render.XenRenderer
 import kotlin.math.abs
 import kotlin.math.max
@@ -98,7 +99,7 @@ class TextInputHandler(
         }
         if (button != 0) return false
 
-        listening = true
+        startListening()
         dragging = true
 
         val current = System.currentTimeMillis()
@@ -238,9 +239,15 @@ class TextInputHandler(
     }
 
     fun stopListening() {
+        if (listening) XenInputCompat.stopTextInput(this)
         listening = false
         dragging = false
         clearSelection()
+    }
+
+    private fun startListening() {
+        XenInputCompat.startTextInput(this)
+        listening = true
     }
 
     private fun mouseDragged(mouseX: Float) {

@@ -91,6 +91,20 @@ public final class XenInputCompat {
         *///?}
     }
 
+    public static void startTextInput(Object owner) {
+        //? if >=26.3 {
+        /*Minecraft client = Minecraft.getInstance();
+        if (client != null) client.textInputManager().startTextInput(owner);
+        *///?}
+    }
+
+    public static void stopTextInput(Object owner) {
+        //? if >=26.3 {
+        /*Minecraft client = Minecraft.getInstance();
+        if (client != null) client.textInputManager().stopTextInput(owner);
+        *///?}
+    }
+
     //? if >=26.3 {
     /*private static int toSdlButton(int button) {
         return switch (button) {
