@@ -14,6 +14,7 @@ import xenus.xenaddons.compat.XenTextCompat;
 import xenus.xenaddons.features.ModuleManager;
 import xenus.xenaddons.features.impl.dungeons.ItemQualityTooltip;
 import xenus.xenaddons.features.impl.dungeons.LoadoutTitleModule;
+import xenus.xenaddons.features.impl.misc.CraftCostModule;
 import xenus.xenaddons.features.impl.misc.HidePartsOnRodModule;
 import xenus.xenaddons.features.impl.misc.ItemPriceModule;
 import xenus.xenaddons.features.impl.misc.VisitorGardenModule;
@@ -35,6 +36,7 @@ public class MixinScreenTooltipVisualWords {
         LoadoutTitleModule.hideNoneParts(replaced);
         VisitorGardenModule.appendHint(replaced, stack);
 
+        int priceSectionStart = replaced.size();
         ItemPriceModule itemPrice = ModuleManager.getModule(ItemPriceModule.class);
         if (itemPrice != null && itemPrice.isEnabled() && !LoadoutTitleModule.isInLoadoutsMenu()) {
             ItemPriceManager.requestRefreshIfNeeded();
@@ -71,7 +73,9 @@ public class MixinScreenTooltipVisualWords {
             }
         }
 
+        CraftCostModule.appendTooltip(replaced, stack, replaced.size() == priceSectionStart);
         ItemQualityTooltip.appendQualityBonus(replaced, stack);
+        CraftCostModule.appendWardrobePrice(replaced, stack);
 
         cir.setReturnValue(replaced);
     }

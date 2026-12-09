@@ -51,10 +51,13 @@ public final class HudManager {
     public static JsonObject save() {
         JsonObject json = new JsonObject();
         for (HudElement element : ELEMENTS) {
+            if (element.followsGuiDefaults()) continue;
+
             JsonObject placement = new JsonObject();
             if (element.hasStoredX()) placement.addProperty("x", element.x());
             if (element.hasStoredY()) placement.addProperty("y", element.y());
             placement.addProperty("scale", element.scale());
+            if (element.hasGuiDefaults()) placement.addProperty("moved", true);
             json.add(element.name(), placement);
         }
         return json;
@@ -68,6 +71,8 @@ public final class HudManager {
             if (entry == null || !entry.isJsonObject()) continue;
 
             JsonObject placement = entry.getAsJsonObject();
+            if (element.hasGuiDefaults() && !placement.has("moved")) continue;
+
             element.setPosition(
                 placement.has("x") ? placement.get("x").getAsFloat() : HudElement.CENTER,
                 placement.has("y") ? placement.get("y").getAsFloat() : HudElement.CENTER

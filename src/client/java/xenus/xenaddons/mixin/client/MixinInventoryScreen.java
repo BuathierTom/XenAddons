@@ -2,7 +2,9 @@ package xenus.xenaddons.mixin.client;
 
 import xenus.xenaddons.XenAddons;
 import xenus.xenaddons.features.impl.misc.Cursor189Module;
+import xenus.xenaddons.features.impl.misc.CraftCostModule;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -41,5 +43,6 @@ public abstract class MixinInventoryScreen extends Screen {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void onExtractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         Cursor189Module.captureCurrentCursorInInventory(this.minecraft);
+        CraftCostModule.renderCraftCostDetails(context, (AbstractContainerScreen<?>) (Object) this);
     }
 }

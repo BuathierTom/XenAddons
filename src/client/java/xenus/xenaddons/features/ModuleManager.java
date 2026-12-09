@@ -24,6 +24,7 @@ public class ModuleManager {
         modules.add(new xenus.xenaddons.features.impl.misc.CustomHyperionSoundModule());
         modules.add(new xenus.xenaddons.features.impl.misc.ExperimentationTableSolverModule());
         modules.add(new xenus.xenaddons.features.impl.misc.ItemPriceModule());
+        modules.add(new xenus.xenaddons.features.impl.misc.CraftCostModule());
         modules.add(new xenus.xenaddons.features.impl.misc.SpotifyOverlayModule());
         modules.add(new xenus.xenaddons.features.impl.misc.BazaarAHQuickSearchModule());
         modules.add(new xenus.xenaddons.features.impl.misc.HidePartsOnRodModule());

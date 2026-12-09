@@ -78,8 +78,13 @@ public final class ItemPriceManager {
     private static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient();
     private static final AtomicBoolean FETCHING = new AtomicBoolean(false);
     private static volatile long lastFetchAt = 0L;
+    private static volatile int dataVersion = 0;
 
     private ItemPriceManager() {}
+
+    public static int dataVersion() {
+        return dataVersion;
+    }
 
     public static void requestRefreshIfNeeded() {
         long now = System.currentTimeMillis();
@@ -103,6 +108,7 @@ public final class ItemPriceManager {
                 }
 
                 lastFetchAt = System.currentTimeMillis();
+                dataVersion++;
             } catch (Exception e) {
                 XenAddons.LOGGER.warn("Failed to load Item Price data", e);
             } finally {
