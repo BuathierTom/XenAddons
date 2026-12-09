@@ -7,6 +7,7 @@ import xenus.xenaddons.features.Category
 import xenus.xenaddons.features.ModuleManager
 import xenus.xenaddons.gui.config.ui.ClickGUI
 import xenus.xenaddons.gui.config.ui.elements.base.ElementType
+import xenus.xenaddons.render.nvg.XenNvgContext
 import xenus.xenaddons.settings.ActionSetting
 import xenus.xenaddons.settings.BooleanSetting
 import xenus.xenaddons.settings.ColorSetting
@@ -15,6 +16,7 @@ import xenus.xenaddons.settings.ModeSetting
 import xenus.xenaddons.settings.NumberSetting
 import xenus.xenaddons.settings.Setting
 import xenus.xenaddons.settings.StringSetting
+import xenus.xenaddons.utils.ChatUtils
 import java.awt.Color
 
 object ConfigManager {
@@ -264,6 +266,13 @@ object ConfigManager {
 
     @JvmStatic
     fun openConfig() {
+        if (!XenNvgContext.isAvailable()) {
+            ChatUtils.error(
+                "The config menu could not create an OpenGL context (graphics API: ${XenNvgContext.backendName()}). " +
+                    "Set Options > Video Settings > Graphics API to \"Prefer OpenGL\" and restart the game."
+            )
+            return
+        }
         rebuildFromXenModules()
         Minecraft.getInstance().gui.setScreen(ClickGUI)
     }

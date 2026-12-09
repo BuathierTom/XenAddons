@@ -36,17 +36,12 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
         if (pixelWidth <= 0 || pixelHeight <= 0) return
 
         val view = prepareTexture(pixelWidth, pixelHeight)
-        val glTexture = view.texture() as? GlTexture ?: return
-
-        RenderSystem.getDevice().createCommandEncoder().clearColorTexture(view.texture(), GuiRenderer.CLEAR_COLOR)
-        XenNvgGlState.preserve {
-            GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebufferFor(glTexture.glId()))
-            GL33C.glViewport(0, 0, pixelWidth, pixelHeight)
-            GL33C.glBindSampler(0, 0)
-            XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
-            state.renderContent().run()
-            XenNvgRenderer.endFrame()
+        val rendered = if (XenNvgContext.isOffscreen()) {
+            renderOffscreen(view, pixelWidth, pixelHeight, state)
+        } else {
+            renderDirect(view, pixelWidth, pixelHeight, state)
         }
+        if (!rendered) return
 
         guiRenderState.addBlitToCurrentLayer(
             BlitRenderState(
@@ -69,6 +64,32 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
     }
 
     override fun renderToTexture(state: XenNvgRenderState, poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) {}
+
+    private fun renderDirect(view: GpuTextureView, pixelWidth: Int, pixelHeight: Int, state: XenNvgRenderState): Boolean {
+        val glTexture = view.texture() as? GlTexture ?: return false
+
+        RenderSystem.getDevice().createCommandEncoder().clearColorTexture(view.texture(), GuiRenderer.CLEAR_COLOR)
+        XenNvgGlState.preserve {
+            GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebufferFor(glTexture.glId()))
+            GL33C.glViewport(0, 0, pixelWidth, pixelHeight)
+            GL33C.glBindSampler(0, 0)
+            XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
+            state.renderContent().run()
+            XenNvgRenderer.endFrame()
+        }
+        return true
+    }
+
+    private fun renderOffscreen(view: GpuTextureView, pixelWidth: Int, pixelHeight: Int, state: XenNvgRenderState): Boolean {
+        val pixels = XenNvgContext.renderOffscreen(pixelWidth, pixelHeight) {
+            XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
+            state.renderContent().run()
+            XenNvgRenderer.endFrame()
+        } ?: return false
+
+        RenderSystem.getDevice().createCommandEncoder().writeToTexture(view.texture(), pixels, 0, 0, 0, 0, pixelWidth, pixelHeight)
+        return true
+    }
 
     override fun getTextureLabel(): String = "xenaddons_nvg"
 

@@ -45,7 +45,8 @@
 		"MixinClientPacketListenerCommandTree",
 		"MixinClientPacketListenerHotspotParticles",
 		"MixinArmorStandRendererFishingHookNametag",
-		"MixinFishingHookRendererHideOtherBobbers"
+		"MixinFishingHookRendererHideOtherBobbers",
+		"MixinWindowNvgContext"
 	],
 	"injectors": {
 		"defaultRequire": 1
