@@ -30,6 +30,7 @@ XenAddons is a Fabric mod for Minecraft **26.2** and **26.3** focused on Hypixel
 - **Compact Stash**: Replaces the stash reminders with one clickable `Item/Material Stash >` line that runs `/pickupstash`.
 - **Cooldown Items**: Displays item ability cooldowns.
 - **Copy Chat**: Right-click chat messages to copy their content.
+- **Craft Cost**: Shows the craft cost of upgraded items in tooltips, counting the base item and everything applied to it (reforge, recomb, stars, potato books, enchants, gems, scrolls, Kuudra prestige…), with a detail HUD on hover in inventories and the total value of Armor and Equipment Wardrobe sets.
 - **Cursor 1.8.9**: Restores inventory cursor behavior closer to Minecraft 1.8.9.
 - **Custom Hyperion Sound**: Replaces Wither Blade sounds with selectable custom sounds.
 - **Exp Table Addons**: Keeps Experimentation Table items visible.

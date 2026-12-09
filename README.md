@@ -4,7 +4,7 @@
 
 [![Downloads](https://img.shields.io/modrinth/dt/xenaddons?style=for-the-badge&logo=modrinth&logoColor=007F43&label=Downloads&color=00AF5C)](https://modrinth.com/mod/xenaddons)
 [![Discord](https://img.shields.io/discord/1473269453213925492?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=1E3A8A)](https://discord.gg/yRbJJwGTPG)
-[![GitHub Version](https://img.shields.io/badge/GitHub-v1.5.1-E67E22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BuathierTom/XenAddons/releases)
+[![GitHub Version](https://img.shields.io/badge/GitHub-v1.5.2-E67E22?style=for-the-badge&logo=github&logoColor=white)](https://github.com/BuathierTom/XenAddons/releases)
 [![Cosmetics Portal](https://img.shields.io/badge/Cosmetics-Portal-00AF5C?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.xenus.fr/login)
 
 ### A Fabric mod for Minecraft 26.2 and 26.3 focused on Hypixel SkyBlock QoL
@@ -45,6 +45,7 @@ hidden from `/xa` autocompletion:
 - **Compact Stash** → Replaces the stash reminders with one clickable `Item/Material Stash >` line that runs `/pickupstash`.
 - **Cooldown Items** → Item ability cooldown overlay.
 - **Copy Chat** → Right-click messages to copy chat text.
+- **Craft Cost** → Craft cost of upgraded items in tooltips (reforge, stars, enchants, gems, Kuudra prestige…), a detail HUD on hover in inventories, and the total value of Wardrobe sets.
 - **Cursor 1.8.9** → Legacy-style inventory cursor behavior.
 - **Custom Hyperion Sound** → Replace Wither Blade sounds.
 - **Exp Table Addons** → Keeps Experimentation Table items visible.
