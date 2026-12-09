@@ -91,7 +91,7 @@ object XenNvgRenderer {
     private val vg: Long
 
     init {
-        vg = nvgCreate(NVG_ANTIALIAS or NVG_STENCIL_STROKES)
+        vg = XenNvgGlState.preserve { nvgCreate(NVG_ANTIALIAS or NVG_STENCIL_STROKES) }
         require(vg != -1L) { "Failed to initialize NanoVG" }
     }
 
@@ -375,7 +375,7 @@ object XenNvgRenderer {
         val channels = IntArray(1)
         val buffer = stbi_load_from_memory(image.buffer(), width, height, channels, 4)
             ?: throw IllegalStateException("Failed to load image ${image.identifier}")
-        return nvgCreateImageRGBA(vg, width[0], height[0], 0, buffer)
+        return XenNvgGlState.preserve { nvgCreateImageRGBA(vg, width[0], height[0], 0, buffer) }
     }
 
     private fun loadSvg(image: XenImage): Int {
@@ -388,7 +388,7 @@ object XenNvgRenderer {
         try {
             val rasterizer = nsvgCreateRasterizer()
             nsvgRasterize(rasterizer, svg, 0f, 0f, 1f, buffer, width, height, width * 4)
-            val created = nvgCreateImageRGBA(vg, width, height, 0, buffer)
+            val created = XenNvgGlState.preserve { nvgCreateImageRGBA(vg, width, height, 0, buffer) }
             nsvgDeleteRasterizer(rasterizer)
             return created
         } finally {

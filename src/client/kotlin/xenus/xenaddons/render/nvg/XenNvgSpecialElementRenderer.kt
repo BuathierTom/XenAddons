@@ -1,7 +1,6 @@
 package xenus.xenaddons.render.nvg
 
 import com.mojang.blaze3d.GpuFormat
-import com.mojang.blaze3d.opengl.GlStateManager
 import com.mojang.blaze3d.opengl.GlTexture
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.textures.FilterMode
@@ -40,23 +39,14 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
         val glTexture = view.texture() as? GlTexture ?: return
 
         RenderSystem.getDevice().createCommandEncoder().clearColorTexture(view.texture(), GuiRenderer.CLEAR_COLOR)
-        GlStateManager._glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebufferFor(glTexture.glId()))
-        GlStateManager._viewport(0, 0, pixelWidth, pixelHeight)
-
-        GL33C.glBindSampler(0, 0)
-        XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
-        state.renderContent().run()
-        XenNvgRenderer.endFrame()
-
-        GlStateManager._glBindFramebuffer(GL33C.GL_FRAMEBUFFER, 0)
-        GlStateManager._disableDepthTest()
-        GlStateManager._disableCull()
-        GlStateManager._disableScissorTest()
-        GlStateManager._enableBlend(0)
-        GlStateManager._blendFuncSeparate(1, 771, 1, 771)
-        GlStateManager._colorMask(15)
-        GlStateManager._activeTexture(GL33C.GL_TEXTURE0)
-        GlStateManager._bindTexture(0)
+        XenNvgGlState.preserve {
+            GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebufferFor(glTexture.glId()))
+            GL33C.glViewport(0, 0, pixelWidth, pixelHeight)
+            GL33C.glBindSampler(0, 0)
+            XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
+            state.renderContent().run()
+            XenNvgRenderer.endFrame()
+        }
 
         guiRenderState.addBlitToCurrentLayer(
             BlitRenderState(
@@ -126,7 +116,7 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
     private fun framebufferFor(textureId: Int): Int {
         if (framebuffer == 0) framebuffer = GL33C.glGenFramebuffers()
         if (framebufferTexture != textureId) {
-            GlStateManager._glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebuffer)
+            GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebuffer)
             GL33C.glFramebufferTexture2D(GL33C.GL_FRAMEBUFFER, GL33C.GL_COLOR_ATTACHMENT0, GL33C.GL_TEXTURE_2D, textureId, 0)
             framebufferTexture = textureId
         }

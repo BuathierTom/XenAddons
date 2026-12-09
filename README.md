@@ -108,6 +108,6 @@ hidden from `/xa` autocompletion:
 ```bash
 vim ~/.devauth/config.toml
 
-./gradlew :26.2:runClient
-./gradlew :26.2:runClient -P devauth_account=<pseudo>
+./gradlew :26.3:runClient
+./gradlew :26.3:runClient -P devauth_account=<pseudo>
 ```
