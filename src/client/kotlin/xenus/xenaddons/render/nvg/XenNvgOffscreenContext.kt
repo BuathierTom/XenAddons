@@ -3,7 +3,6 @@ package xenus.xenaddons.render.nvg
 import org.lwjgl.opengl.GL
 import org.lwjgl.opengl.GL33C
 import org.lwjgl.opengl.GLCapabilities
-import org.lwjgl.system.MemoryUtil
 import java.nio.ByteBuffer
 //? if <26.3 {
 import org.lwjgl.glfw.GLFW
@@ -26,7 +25,13 @@ class XenNvgOffscreenContext private constructor(
     private var colorTexture = 0
     private var framebufferWidth = 0
     private var framebufferHeight = 0
-    private var pixels: ByteBuffer? = null
+    private val packBuffers = IntArray(PACK_BUFFER_COUNT)
+    private val packFences = LongArray(PACK_BUFFER_COUNT)
+    private val packFrames = LongArray(PACK_BUFFER_COUNT)
+    private var packBufferSize = 0L
+    private var nextPackBuffer = 0
+    private var frameCounter = 0L
+    private var lastRenderTime = 0L
 
     fun <T> use(block: () -> T): T {
         if (depth == 0) makeCurrent()
@@ -39,17 +44,84 @@ class XenNvgOffscreenContext private constructor(
         }
     }
 
-    fun render(width: Int, height: Int, content: () -> Unit): ByteBuffer = use {
+    fun render(width: Int, height: Int, waitForFrame: Boolean, content: () -> Unit, upload: (ByteBuffer) -> Unit) = use {
+        val now = System.nanoTime()
+        val restart = waitForFrame || now - lastRenderTime > RESTART_DELAY_NANOS
+        lastRenderTime = now
+
         GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebufferFor(width, height))
         GL33C.glViewport(0, 0, width, height)
         GL33C.glClearColor(0f, 0f, 0f, 0f)
         GL33C.glClear(GL33C.GL_COLOR_BUFFER_BIT)
         content()
-        val buffer = pixelBuffer(width * height * 4)
+
+        val size = width.toLong() * height * 4
+        if (size != packBufferSize) allocatePackBuffers(size)
+        if (restart) deletePackFences()
+
+        val index = nextPackBuffer
+        nextPackBuffer = (index + 1) % PACK_BUFFER_COUNT
+        deletePackFence(index)
         GL33C.glBindFramebuffer(GL33C.GL_FRAMEBUFFER, framebuffer)
+        GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER, packBuffers[index])
         GL33C.glPixelStorei(GL33C.GL_PACK_ALIGNMENT, 4)
-        GL33C.glReadPixels(0, 0, width, height, GL33C.GL_RGBA, GL33C.GL_UNSIGNED_BYTE, buffer)
-        buffer
+        GL33C.glReadPixels(0, 0, width, height, GL33C.GL_RGBA, GL33C.GL_UNSIGNED_BYTE, 0L)
+        packFences[index] = GL33C.glFenceSync(GL33C.GL_SYNC_GPU_COMMANDS_COMPLETE, 0)
+        packFrames[index] = ++frameCounter
+        GL33C.glFlush()
+
+        val ready = if (restart) index else newestReadyPackBuffer()
+        if (ready >= 0) uploadPackBuffer(ready, size, upload)
+        GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER, 0)
+    }
+
+    private fun allocatePackBuffers(size: Long) {
+        deletePackFences()
+        for (i in packBuffers.indices) {
+            if (packBuffers[i] == 0) packBuffers[i] = GL33C.glGenBuffers()
+            GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER, packBuffers[i])
+            GL33C.glBufferData(GL33C.GL_PIXEL_PACK_BUFFER, size, GL33C.GL_STREAM_READ)
+        }
+        packBufferSize = size
+        nextPackBuffer = 0
+    }
+
+    private fun newestReadyPackBuffer(): Int {
+        var newest = -1
+        for (i in packFences.indices) {
+            val fence = packFences[i]
+            if (fence == 0L || (newest >= 0 && packFrames[i] <= packFrames[newest])) continue
+            val status = GL33C.glClientWaitSync(fence, 0, 0L)
+            if (status == GL33C.GL_ALREADY_SIGNALED || status == GL33C.GL_CONDITION_SATISFIED) newest = i
+        }
+        return newest
+    }
+
+    private fun uploadPackBuffer(index: Int, size: Long, upload: (ByteBuffer) -> Unit) {
+        GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER, packBuffers[index])
+        val pixels = GL33C.glMapBufferRange(GL33C.GL_PIXEL_PACK_BUFFER, 0L, size, GL33C.GL_MAP_READ_BIT)
+        if (pixels != null) {
+            try {
+                upload(pixels)
+            } finally {
+                GL33C.glUnmapBuffer(GL33C.GL_PIXEL_PACK_BUFFER)
+            }
+        }
+        val frame = packFrames[index]
+        for (i in packFences.indices) {
+            if (packFrames[i] <= frame) deletePackFence(i)
+        }
+    }
+
+    private fun deletePackFences() {
+        for (i in packFences.indices) deletePackFence(i)
+    }
+
+    private fun deletePackFence(index: Int) {
+        val fence = packFences[index]
+        if (fence == 0L) return
+        GL33C.glDeleteSync(fence)
+        packFences[index] = 0L
     }
 
     private fun makeCurrent() {
@@ -104,19 +176,9 @@ class XenNvgOffscreenContext private constructor(
         return framebuffer
     }
 
-    private fun pixelBuffer(size: Int): ByteBuffer {
-        val current = pixels
-        val buffer = if (current != null && current.capacity() >= size) {
-            current
-        } else {
-            current?.let { MemoryUtil.memFree(it) }
-            MemoryUtil.memAlloc(size).also { pixels = it }
-        }
-        buffer.clear().limit(size)
-        return buffer
-    }
-
     companion object {
+        private const val PACK_BUFFER_COUNT = 3
+        private const val RESTART_DELAY_NANOS = 250_000_000L
         private var windowId = 0
 
         fun ownsWindow(id: Int): Boolean = windowId != 0 && id == windowId

@@ -16,10 +16,13 @@ import net.minecraft.client.renderer.feature.FeatureRenderDispatcher
 import net.minecraft.client.renderer.state.gui.BlitRenderState
 import net.minecraft.client.renderer.state.gui.GuiRenderState
 import org.lwjgl.opengl.GL33C
+import java.nio.ByteBuffer
+import kotlin.math.min
 
 class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>() {
     private var texture: GpuTexture? = null
     private var textureView: GpuTextureView? = null
+    private var textureFresh = false
     private var framebuffer = 0
     private var framebufferTexture = 0
 
@@ -81,14 +84,32 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
     }
 
     private fun renderOffscreen(view: GpuTextureView, pixelWidth: Int, pixelHeight: Int, state: XenNvgRenderState): Boolean {
-        val pixels = XenNvgContext.renderOffscreen(pixelWidth, pixelHeight) {
-            XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
-            state.renderContent().run()
-            XenNvgRenderer.endFrame()
-        } ?: return false
+        val rendered = XenNvgContext.renderOffscreen(
+            pixelWidth,
+            pixelHeight,
+            textureFresh,
+            {
+                XenNvgRenderer.beginFrame(pixelWidth.toFloat(), pixelHeight.toFloat())
+                state.renderContent().run()
+                XenNvgRenderer.endFrame()
+            }
+        ) { pixels ->
+            uploadPixels(view.texture(), pixels, pixelWidth, pixelHeight)
+            textureFresh = false
+        }
+        return rendered && !textureFresh
+    }
 
-        RenderSystem.getDevice().createCommandEncoder().writeToTexture(view.texture(), pixels, 0, 0, 0, 0, pixelWidth, pixelHeight)
-        return true
+    private fun uploadPixels(destination: GpuTexture, pixels: ByteBuffer, width: Int, height: Int) {
+        val encoder = RenderSystem.getDevice().createCommandEncoder()
+        val rowBytes = width * 4
+        val rowsPerChunk = (UPLOAD_CHUNK_BYTES / rowBytes).coerceIn(1, height)
+        var y = 0
+        while (y < height) {
+            val rows = min(rowsPerChunk, height - y)
+            encoder.writeToTexture(destination, pixels.slice(y * rowBytes, rows * rowBytes), 0, 0, 0, y, width, rows)
+            y += rows
+        }
     }
 
     override fun getTextureLabel(): String = "xenaddons_nvg"
@@ -124,6 +145,7 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
         val createdView = device.createTextureView(created)
         texture = created
         textureView = createdView
+        textureFresh = true
         return createdView
     }
 
@@ -142,5 +164,9 @@ class XenNvgSpecialElementRenderer : PictureInPictureRenderer<XenNvgRenderState>
             framebufferTexture = textureId
         }
         return framebuffer
+    }
+
+    private companion object {
+        const val UPLOAD_CHUNK_BYTES = 448 * 1024
     }
 }

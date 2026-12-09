@@ -33,8 +33,17 @@ object XenNvgContext {
         return XenNvgGlState.preserve(block)
     }
 
-    fun renderOffscreen(width: Int, height: Int, content: () -> Unit): ByteBuffer? =
-        offscreen?.render(width, height, content)
+    fun renderOffscreen(
+        width: Int,
+        height: Int,
+        waitForFrame: Boolean,
+        content: () -> Unit,
+        upload: (ByteBuffer) -> Unit
+    ): Boolean {
+        val context = offscreen ?: return false
+        context.render(width, height, waitForFrame, content, upload)
+        return true
+    }
 
     private fun resolve() {
         if (resolved) return
