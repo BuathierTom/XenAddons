@@ -2,6 +2,8 @@ package xenus.xenaddons.utils.slayer;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Slayer boss names and the nametag shape Hypixel gives them.
@@ -21,21 +23,22 @@ public final class SlayerTypes {
             "Bloodfiend"
     );
 
-    public static final String SPAWNED_BY = "Spawned by:";
+    private static final Pattern OWNER_PATTERN = Pattern.compile("^(?:.*\\s)?(\\w+)['’]s? SLAYER BOSS$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern LEGACY_OWNER_PATTERN = Pattern.compile("^Spawned by: *(?:.*\\s)?(\\w+)$");
+    private static final Pattern TIMER_PATTERN = Pattern.compile("\\d{1,2}:\\d{2}");
 
     private SlayerTypes() {
     }
 
-    /**
-     * A boss nametag reads "☠ Sven Packmaster IV 500❤". The suffix check mirrors Athen's: some
-     * bosses end in a hit counter or a star instead of a heart.
-     */
     public static boolean isBossNametag(String plain) {
+        return isMobNametag(plain) && containsBossName(plain);
+    }
+
+    public static boolean isMobNametag(String plain) {
         if (plain == null) return false;
         String text = plain.trim();
         if (text.isEmpty()) return false;
-        if (!text.startsWith("☠") && !text.endsWith("❤") && !text.endsWith("❤ ✯") && !text.endsWith(" Hits")) return false;
-        return containsBossName(text);
+        return text.startsWith("[Lv") || text.startsWith("☠") || text.endsWith("❤") || text.endsWith("❤ ✯") || text.endsWith(" Hits");
     }
 
     public static boolean containsBossName(String plain) {
@@ -46,17 +49,26 @@ public final class SlayerTypes {
         return false;
     }
 
-    public static boolean isSpawnedByTag(String plain) {
-        return plain != null && plain.contains(SPAWNED_BY);
+    public static boolean isOwnerTag(String plain) {
+        return ownerOf(plain) != null;
     }
 
-    /** Reads the player name out of a "Spawned by: Someone" tag. */
     public static String ownerOf(String plain) {
-        if (!isSpawnedByTag(plain)) return null;
-        int colon = plain.lastIndexOf(':');
-        if (colon < 0 || colon + 1 >= plain.length()) return null;
-        String owner = plain.substring(colon + 1).trim();
-        return owner.isEmpty() ? null : owner;
+        if (plain == null) return null;
+        String text = plain.trim();
+        if (text.isEmpty()) return null;
+
+        Matcher matcher = OWNER_PATTERN.matcher(text);
+        if (matcher.matches()) return matcher.group(1);
+
+        matcher = LEGACY_OWNER_PATTERN.matcher(text);
+        if (matcher.matches()) return matcher.group(1);
+
+        return null;
+    }
+
+    public static boolean isTimerTag(String plain) {
+        return plain != null && TIMER_PATTERN.matcher(plain).find();
     }
 
     public static String stripFormatting(String input) {

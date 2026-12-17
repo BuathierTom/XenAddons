@@ -97,7 +97,10 @@ public final class SlayerNametags {
         // Already pointing at one of the two closest candidates: leave it alone rather than
         // letting the tag flicker between two mobs standing on top of each other.
         Entity previous = standDuck.xenaddons$attachedTo();
-        if (previous != null && (previous == best || previous == second)) return;
+        if (previous != null && (previous == best || previous == second)) {
+            SlayerTracker.onAttach(stand, previous);
+            return;
+        }
 
         if (!(best instanceof SlayerEntityDuck mobDuck)) return;
         List<WeakReference<Entity>> attachments = mobDuck.xenaddons$attachments();

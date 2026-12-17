@@ -21,7 +21,7 @@ public class SlayerBossHudModule extends Module {
 
     private static final List<Component> PREVIEW_LINES = List.of(
             Component.literal("§c02:46"),
-            Component.literal("§c☠ §bRevenant Horror I §a500§c❤")
+            Component.literal("§8[§7Lv820§8] §6Inferno Demonlord IV §a150M§f/§a150M§c❤")
     );
 
     private final BooleanSetting showTimer = new BooleanSetting("Show timer", true);
@@ -46,10 +46,9 @@ public class SlayerBossHudModule extends Module {
         List<Component> lines = SlayerTracker.getDisplayLines();
         if (showTimer.getValue()) return lines;
 
-        // Without the timer only the "☠ Name Tier 500❤" line is worth keeping.
         List<Component> filtered = new ArrayList<>(1);
         for (Component line : lines) {
-            if (SlayerTypes.containsBossName(SlayerTypes.stripFormatting(line.getString()))) filtered.add(line);
+            if (!SlayerTypes.isTimerTag(SlayerTypes.stripFormatting(line.getString()))) filtered.add(line);
         }
         return filtered;
     }

@@ -49,11 +49,11 @@ public final class SlayerTracker {
         return SlayerBossHudModule.isActive();
     }
 
-    /** Called once a nametag has been linked to a mob; records the mob if the tag names a boss. */
     public static void onAttach(Entity stand, Entity mob) {
         Component name = stand.getCustomName();
         if (name == null || mob == null) return;
-        if (!SlayerTypes.isBossNametag(SlayerTypes.stripFormatting(name.getString()))) return;
+        String plain = SlayerTypes.stripFormatting(name.getString());
+        if (!SlayerTypes.isOwnerTag(plain) && !SlayerTypes.isBossNametag(plain)) return;
         TRACKED.put(mob, Boolean.TRUE);
     }
 
@@ -98,7 +98,6 @@ public final class SlayerTracker {
         return current;
     }
 
-    /** Timer line first, then the "☠ Name Tier 500❤" line, mirroring how Athen displays them. */
     public static List<Component> getDisplayLines() {
         return currentLines;
     }
@@ -121,16 +120,22 @@ public final class SlayerTracker {
     private static List<Component> displayLines(Entity boss) {
         Component timer = null;
         Component name = null;
+        Component fallbackName = null;
 
         for (Component line : SlayerNametags.attachedNames(boss)) {
             String plain = SlayerTypes.stripFormatting(line.getString());
-            if (SlayerTypes.isSpawnedByTag(plain)) continue;
+            if (SlayerTypes.isOwnerTag(plain)) continue;
 
-            // The timer stand is the only remaining one shaped like "02:46".
-            if (timer == null && plain.contains(":")) timer = line;
-            if (name == null && SlayerTypes.containsBossName(plain)) name = line;
-            if (timer != null && name != null) break;
+            if (SlayerTypes.isTimerTag(plain)) {
+                if (timer == null) timer = line;
+            } else if (SlayerTypes.containsBossName(plain)) {
+                if (name == null) name = line;
+            } else if (fallbackName == null && SlayerTypes.isMobNametag(plain)) {
+                fallbackName = line;
+            }
         }
+
+        if (name == null) name = fallbackName;
 
         List<Component> lines = new ArrayList<>(2);
         if (timer != null) lines.add(timer);
