@@ -225,12 +225,12 @@ public class ZguegAddonsModule extends Module {
              mc.player.connection.sendCommand("pc " + target + " is racist at " + percent + "% !");
         }
         else if (cleanMsg.startsWith("!py") && cmdPy.getValue()) {
-             String target = "Casseur2Metheque"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
+             String target = "dtWuzax"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
              mc.player.connection.sendCommand("pc " + target + " can't py big gwer");
         }
         else if (cleanMsg.startsWith("!gwer") && cmdGwer.getValue()) {
              String[] GWERLIST = { "{pseudo} failed blaze.", "{pseudo} died and became a ghost.", "{pseudo} is a gwer and dropped his hype.", "Look at this gwer : {pseudo} was crushed and became a ghost." };
-             String target = "Casseur2Metheque"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
+             String target = "dtWuzax"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
              int random = (int) (Math.random() * GWERLIST.length); String text = GWERLIST[random].replace("{pseudo}", target);
              mc.player.connection.sendCommand("pc " + text);
         }
