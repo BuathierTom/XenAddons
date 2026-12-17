@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import xenus.xenaddons.features.impl.slayer.SlayerBossAlertModule;
 import xenus.xenaddons.features.impl.slayer.SlayerBossHudModule;
 
 import java.util.ArrayList;
@@ -46,9 +45,8 @@ public final class SlayerTracker {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> reset());
     }
 
-    /** Nothing reads the nametag links unless one of these is on, so this gates the whole thing. */
     public static boolean isTrackingWanted() {
-        return SlayerBossHudModule.isActive() || SlayerBossAlertModule.isActive();
+        return SlayerBossHudModule.isActive();
     }
 
     /** Called once a nametag has been linked to a mob; records the mob if the tag names a boss. */
