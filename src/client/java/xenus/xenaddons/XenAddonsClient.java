@@ -44,6 +44,7 @@ public class XenAddonsClient implements ClientModInitializer {
         // Initialize Utilities
         xenus.xenaddons.utils.DungeonUtils.init();
         xenus.xenaddons.utils.UpdateChecker.init();
+        xenus.xenaddons.utils.FriendsManager.init();
         xenus.xenaddons.features.impl.dungeons.AutoPetRuleTitleModule.init();
         xenus.xenaddons.features.impl.dungeons.LoadoutTitleModule.init();
         xenus.xenaddons.features.impl.dungeons.BatDeathAlertModule.init();
