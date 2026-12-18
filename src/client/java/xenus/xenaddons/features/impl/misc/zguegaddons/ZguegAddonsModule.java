@@ -7,6 +7,7 @@ import xenus.xenaddons.features.Category;
 import xenus.xenaddons.features.Module;
 import xenus.xenaddons.settings.BooleanSetting;
 import xenus.xenaddons.utils.DungeonUtils;
+import xenus.xenaddons.utils.SpotifyNowPlaying;
 
 import java.util.regex.Pattern;
 
@@ -29,6 +30,7 @@ public class ZguegAddonsModule extends Module {
     public final BooleanSetting cmdGwer = new BooleanSetting("!gwer", true);
     public final BooleanSetting cmdSize = new BooleanSetting("!size", true);
     public final BooleanSetting cmdEe2 = new BooleanSetting("!ee2", true);
+    public final BooleanSetting cmdMusic = new BooleanSetting("!music", true);
     
     private final String[] RADIO_MESSAGES = {
         "Your radio is weak. Find another enjoyer to boost it.",
@@ -40,6 +42,7 @@ public class ZguegAddonsModule extends Module {
     };
     
     private final String DISCORD_WARNING = "Please be mindful of Discord links in chat as they may pose a security risk";
+    private static final int MAX_PARTY_MESSAGE = 240;
     private static final Pattern COLOR_CODE_PATTERN = Pattern.compile("(?i)§[0-9a-fk-orx]");
     private static final Pattern HIT_TEXT_PATTERN = Pattern.compile(
         "^Your\\s+.+?\\s+hit\\s+[0-9,]+\\s+enem(?:y|ies)\\s+for\\s+[0-9,]+(?:\\.[0-9]+)?\\s+damage\\.?$",
@@ -66,6 +69,7 @@ public class ZguegAddonsModule extends Module {
         this.registerSetting(cmdGwer);
         this.registerSetting(cmdSize);
         this.registerSetting(cmdEe2);
+        this.registerSetting(cmdMusic);
         
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             if (!this.isEnabled()) return true;
@@ -180,7 +184,8 @@ public class ZguegAddonsModule extends Module {
             || cmdPy.getValue()
             || cmdGwer.getValue()
             || cmdSize.getValue()
-            || cmdEe2.getValue();
+            || cmdEe2.getValue()
+            || cmdMusic.getValue();
     }
 
     private void processPartyMessage(String msg) {
@@ -247,5 +252,18 @@ public class ZguegAddonsModule extends Module {
             String target = "dtWuzax"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
             mc.player.connection.sendCommand("pc " + target + " cant ee2 this noob");
         }
+        else if (cleanMsg.startsWith("!music") && cmdMusic.getValue()) {
+            SpotifyNowPlaying.fetchSnapshot().thenAccept(snapshot -> mc.execute(() -> {
+                if (mc.player != null) mc.player.connection.sendCommand("pc " + musicMessage(snapshot));
+            }));
+        }
+    }
+
+    private static String musicMessage(SpotifyNowPlaying.Snapshot snapshot) {
+        if (snapshot == null || snapshot.artist().isBlank() || snapshot.title().isBlank()) return "No music playing";
+
+        String source = "Music".equals(snapshot.source()) ? "" : " on " + snapshot.source();
+        String text = (snapshot.isPlaying() ? "Now playing" : "Paused") + source + ": " + snapshot.artist() + " - " + snapshot.title();
+        return text.length() > MAX_PARTY_MESSAGE ? text.substring(0, MAX_PARTY_MESSAGE - 3) + "..." : text;
     }
 }
