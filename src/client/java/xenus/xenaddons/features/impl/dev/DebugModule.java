@@ -18,6 +18,7 @@ public class DebugModule extends Module {
     public final BooleanSetting enableGateTest = new BooleanSetting("/xa gate", true);
     public final BooleanSetting enableMilestoneTest = new BooleanSetting("/xa milestone", true);
     public final BooleanSetting enablePfStatsTest = new BooleanSetting("/xa pf [pseudo]", true);
+    public final BooleanSetting enableSlayerTest = new BooleanSetting("/xa slayer", true);
 
     public DebugModule() {
         super("Debug", "Dev tools for testing features", Category.DEV);
@@ -29,6 +30,7 @@ public class DebugModule extends Module {
         this.registerSetting(enableGateTest);
         this.registerSetting(enableMilestoneTest);
         this.registerSetting(enablePfStatsTest);
+        this.registerSetting(enableSlayerTest);
 
         // Each toggle changes which subcommands /xa should suggest, so rebuild the tree on change.
         for (xenus.xenaddons.settings.Setting<?> setting : this.settings) {

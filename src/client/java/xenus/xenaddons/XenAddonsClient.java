@@ -261,6 +261,19 @@ public class XenAddonsClient implements ClientModInitializer {
                         xenus.xenaddons.utils.ChatUtils.info("Reminder Gate test triggered.");
                         return 1;
                     }))
+                    .then(literal("slayer").requires(source -> DebugModule.allows(debug -> debug.enableSlayerTest.getValue())).executes(context -> {
+                        if (!xenus.xenaddons.features.impl.slayer.SlayerTrackerModule.isActive()
+                                && !xenus.xenaddons.features.impl.slayer.SlayerTimeModule.isActive()) {
+                            xenus.xenaddons.utils.ChatUtils.warning("Enable Slayer Tracker or Slayer Time to read the slayer state.");
+                            return 0;
+                        }
+                        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                        if (mc.player == null) return 0;
+                        for (String line : xenus.xenaddons.utils.slayer.SlayerQuest.debugLines()) {
+                            mc.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(line));
+                        }
+                        return 1;
+                    }))
                     .then(literal("milestone").requires(source -> DebugModule.allows(debug -> debug.enableMilestoneTest.getValue())).executes(context -> {
                         xenus.xenaddons.features.impl.dev.DebugModule debug =
                                 xenus.xenaddons.features.ModuleManager.getModule(xenus.xenaddons.features.impl.dev.DebugModule.class);
