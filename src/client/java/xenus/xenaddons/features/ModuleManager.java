@@ -59,6 +59,8 @@ public class ModuleManager {
         modules.add(new xenus.xenaddons.features.impl.slayer.SlayerBossAlertModule());
         modules.add(new xenus.xenaddons.features.impl.slayer.SlayerMiniBossAlertModule());
         modules.add(new xenus.xenaddons.features.impl.slayer.SlayerCocoonAlertModule());
+        modules.add(new xenus.xenaddons.features.impl.slayer.SlayerTrackerModule());
+        modules.add(new xenus.xenaddons.features.impl.slayer.SlayerTimeModule());
 
         modules.add(new xenus.xenaddons.features.impl.fishing.FishingHookDisplayModule());
         modules.add(new xenus.xenaddons.features.impl.fishing.HotspotHighlightModule());
@@ -71,6 +73,9 @@ public class ModuleManager {
         xenus.xenaddons.features.impl.misc.zguegaddons.ZguegAddonsFeatures.init();
         xenus.xenaddons.features.impl.misc.CommandAliasesModule.init();
         xenus.xenaddons.utils.slayer.SlayerTracker.init();
+        xenus.xenaddons.utils.slayer.SlayerStorage.init();
+        xenus.xenaddons.utils.slayer.SlayerQuest.init();
+        xenus.xenaddons.utils.slayer.SlayerItemGains.init();
         xenus.xenaddons.utils.GardenUtils.init();
     }
 
