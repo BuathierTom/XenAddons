@@ -6,11 +6,14 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.locks.LockSupport;
 
 public final class SpotifyNowPlaying {
     private static final long REFRESH_MS = 1500L;
+    private static final long FETCH_WAIT_MS = 5000L;
     private static final int DEFAULT_MAX_TITLE_LENGTH = 20;
     private static final String MAC_FIELD_SEPARATOR = "\u001F";
     private static final String MAC_NOW_PLAYING_SCRIPT = """
@@ -73,6 +76,27 @@ public final class SpotifyNowPlaying {
                 FETCHING.set(false);
             }
         });
+    }
+
+    public static CompletableFuture<Snapshot> fetchSnapshot() {
+        return CompletableFuture.supplyAsync(() -> {
+            long deadline = System.currentTimeMillis() + FETCH_WAIT_MS;
+            while (!FETCHING.compareAndSet(false, true)) {
+                if (System.currentTimeMillis() > deadline) return getSnapshot();
+                LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(25));
+            }
+
+            try {
+                if ((System.currentTimeMillis() - lastFetchAt) >= REFRESH_MS) {
+                    refreshNowPlaying(true);
+                    lastFetchAt = System.currentTimeMillis();
+                    lastFetchIncludedProgress = true;
+                }
+            } finally {
+                FETCHING.set(false);
+            }
+            return getSnapshot();
+        }, Thread::startVirtualThread);
     }
 
     public static String getFormattedLine() {
