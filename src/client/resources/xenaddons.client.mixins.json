@@ -43,6 +43,7 @@
 		"MixinGlobalSettingsUniformNoGlint",
 		"MixinEntitySlayerNametags",
 		"MixinClientPacketListenerCommandTree",
+		"MixinCommandDispatcherTabComplete",
 		"MixinClientPacketListenerHotspotParticles",
 		"MixinArmorStandRendererFishingHookNametag",
 		"MixinFishingHookRendererHideOtherBobbers",
