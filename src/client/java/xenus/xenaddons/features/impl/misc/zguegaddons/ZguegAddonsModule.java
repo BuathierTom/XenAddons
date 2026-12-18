@@ -28,6 +28,7 @@ public class ZguegAddonsModule extends Module {
     public final BooleanSetting cmdPy = new BooleanSetting("!py", true);
     public final BooleanSetting cmdGwer = new BooleanSetting("!gwer", true);
     public final BooleanSetting cmdSize = new BooleanSetting("!size", true);
+    public final BooleanSetting cmdEe2 = new BooleanSetting("!ee2", true);
     
     private final String[] RADIO_MESSAGES = {
         "Your radio is weak. Find another enjoyer to boost it.",
@@ -64,6 +65,7 @@ public class ZguegAddonsModule extends Module {
         this.registerSetting(cmdPy);
         this.registerSetting(cmdGwer);
         this.registerSetting(cmdSize);
+        this.registerSetting(cmdEe2);
         
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             if (!this.isEnabled()) return true;
@@ -177,7 +179,8 @@ public class ZguegAddonsModule extends Module {
             || cmdRacist.getValue()
             || cmdPy.getValue()
             || cmdGwer.getValue()
-            || cmdSize.getValue();
+            || cmdSize.getValue()
+            || cmdEe2.getValue();
     }
 
     private void processPartyMessage(String msg) {
@@ -239,6 +242,10 @@ public class ZguegAddonsModule extends Module {
             int size = xenus.xenaddons.config.GoatedPlayersManager.isGoated(target.toLowerCase()) ? (int) (Math.random() * 10) + 15 : (int) (Math.random() * 8) + 1;
             String sizeBar = "8" + "=".repeat(size) + "D";
             mc.player.connection.sendCommand("pc " + target + "'s size: " + sizeBar);
+        }
+        else if (cleanMsg.startsWith("!ee2") && cmdEe2.getValue()) {
+            String target = "dtWuzax"; String[] args = message.trim().split(" "); if (args.length > 1) target = args[1];
+            mc.player.connection.sendCommand("pc " + target + " cant ee2 this noob");
         }
     }
 }
