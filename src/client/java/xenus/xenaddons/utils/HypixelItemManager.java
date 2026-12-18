@@ -15,10 +15,27 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 public class HypixelItemManager {
     public static final List<HypixelItem> SKULL_ITEMS = new ArrayList<>();
+
+    private static final Map<String, String> ID_BY_NAME = new ConcurrentHashMap<>();
+    private static final Map<String, String> NAME_BY_ID = new ConcurrentHashMap<>();
+    private static final Map<String, String> TIER_BY_ID = new ConcurrentHashMap<>();
+    private static final Map<String, Double> NPC_PRICE_BY_ID = new ConcurrentHashMap<>();
+    private static final Map<String, String> TIER_COLORS = Map.of(
+            "COMMON", "§f",
+            "UNCOMMON", "§a",
+            "RARE", "§9",
+            "EPIC", "§5",
+            "LEGENDARY", "§6",
+            "MYTHIC", "§d",
+            "DIVINE", "§b",
+            "SPECIAL", "§c",
+            "VERY_SPECIAL", "§c"
+    );
 
     private static boolean loaded = false;
 
@@ -104,6 +121,7 @@ public class HypixelItemManager {
                     String name = cleanName(rawName); // FIX: Clean the name
                     String id = getSafeString(obj, "id", "UNKNOWN_ID");
                     String material = getSafeString(obj, "material", "STONE");
+                    registerItem(obj, name, id);
 
                     if ((material.equals("SKULL_ITEM") || material.equals("PLAYER_HEAD")) && obj.has("skin")) {
                         String skinBase64 = null;
@@ -134,6 +152,38 @@ public class HypixelItemManager {
             }
         } catch (Exception e) {
             XenAddons.LOGGER.error("Error parsing Hypixel items JSON", e);
+        }
+    }
+
+    public static String idByName(String name) {
+        if (name == null || name.isBlank()) return null;
+        return ID_BY_NAME.get(name.trim().toLowerCase(Locale.ROOT));
+    }
+
+    public static String displayName(String id) {
+        if (id == null) return null;
+        String name = NAME_BY_ID.get(id);
+        if (name == null) return null;
+        return TIER_COLORS.getOrDefault(TIER_BY_ID.getOrDefault(id, ""), "§f") + name;
+    }
+
+    public static Double npcPrice(String id) {
+        if (id == null) return null;
+        return NPC_PRICE_BY_ID.get(id);
+    }
+
+    private static void registerItem(JsonObject obj, String name, String id) {
+        if (name.isEmpty() || "UNKNOWN_ID".equals(id)) return;
+
+        ID_BY_NAME.putIfAbsent(name.toLowerCase(Locale.ROOT), id);
+        NAME_BY_ID.put(id, name);
+
+        String tier = getSafeString(obj, "tier", "");
+        if (!tier.isEmpty()) TIER_BY_ID.put(id, tier);
+
+        JsonElement npcPrice = obj.get("npc_sell_price");
+        if (npcPrice != null && npcPrice.isJsonPrimitive() && npcPrice.getAsJsonPrimitive().isNumber()) {
+            NPC_PRICE_BY_ID.put(id, npcPrice.getAsDouble());
         }
     }
 
