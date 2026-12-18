@@ -29,6 +29,20 @@ public final class HudRender {
         return new HudElement.Size(width, font.lineHeight);
     }
 
+    public static HudElement.Size lines(GuiGraphicsExtractor context, List<String> lines, int color) {
+        if (lines.isEmpty()) return HudElement.Size.NONE;
+
+        Font font = Minecraft.getInstance().font;
+        int lineHeight = font.lineHeight + 1;
+        int widest = 0;
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            widest = Math.max(widest, font.width(line));
+            context.text(font, line, 0, i * lineHeight, color);
+        }
+        return new HudElement.Size(widest, lineHeight * lines.size());
+    }
+
     public static HudElement.Size centeredLines(GuiGraphicsExtractor context, List<Component> lines, int color) {
         if (lines.isEmpty()) return HudElement.Size.NONE;
 
