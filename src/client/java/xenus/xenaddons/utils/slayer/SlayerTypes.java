@@ -1,7 +1,9 @@
 package xenus.xenaddons.utils.slayer;
 
+import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,6 +23,31 @@ public final class SlayerTypes {
             "Voidgloom Seraph",
             "Inferno Demonlord",
             "Bloodfiend"
+    );
+
+    private static final Pattern FORMATTING_CODE = Pattern.compile("§.");
+
+    public static final Pattern BOSS_SPAWN_PATTERN = Pattern.compile("^SLAYER BOSS! (?:The|An?) (.+) spawned!$");
+
+    private static final Pattern QUEST_CATEGORY_PATTERN = Pattern.compile(
+            "(Revenant Horror|Atoned Horror|Tarantula Broodfather|Conjoined Brood|Sven Packmaster|Voidgloom Seraph|Inferno Demonlord|Riftstalker Bloodfiend|Bloodfiend)(?:\\s+(?:Tier\\s+)?([IVX]+|\\d+))?\\b");
+
+    private static final List<String> REVENANT_AREAS = List.of("graveyard", "revenant cave", "crypts");
+    private static final List<String> TARANTULA_AREAS = List.of("spider mound", "arachne's burrow", "arachne's sanctuary", "burning desert");
+    private static final List<String> SVEN_AREAS = List.of("ruins", "howling cave", "soul cave", "spirit cave", "restless cave");
+    private static final List<String> VOIDGLOOM_AREAS = List.of("void sepulture", "zealot bruiser hideout", "the end", "void slate");
+    private static final List<String> INFERNO_AREAS = List.of("stronghold", "the wasteland", "smoldering tomb");
+    private static final List<String> VAMPIRE_AREAS = List.of("stillgore chateau", "oubliette");
+
+    private static final Map<String, List<String>> AREAS_BY_BOSS = Map.of(
+            "Revenant Horror", REVENANT_AREAS,
+            "Atoned Horror", REVENANT_AREAS,
+            "Tarantula Broodfather", TARANTULA_AREAS,
+            "Conjoined Brood", TARANTULA_AREAS,
+            "Sven Packmaster", SVEN_AREAS,
+            "Voidgloom Seraph", VOIDGLOOM_AREAS,
+            "Inferno Demonlord", INFERNO_AREAS,
+            "Bloodfiend", VAMPIRE_AREAS
     );
 
     private static final Pattern OWNER_PATTERN = Pattern.compile("^(?:.*\\s)?(\\w+)['’]s? SLAYER BOSS$", Pattern.CASE_INSENSITIVE);
@@ -67,13 +94,35 @@ public final class SlayerTypes {
         return null;
     }
 
+    public static String findQuestCategory(String plain, boolean requireTier) {
+        if (plain == null || plain.isEmpty()) return null;
+        Matcher matcher = QUEST_CATEGORY_PATTERN.matcher(plain);
+        if (!matcher.find()) return null;
+        String tier = matcher.group(2);
+        if (tier == null) return requireTier ? null : matcher.group(1);
+        return matcher.group(1) + " " + tier;
+    }
+
+    public static boolean isSlayerArea(String category, String area) {
+        if (category == null || area == null || area.isBlank()) return false;
+        String normalized = Normalizer.normalize(area, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        for (Map.Entry<String, List<String>> entry : AREAS_BY_BOSS.entrySet()) {
+            if (category.contains(entry.getKey())) return entry.getValue().contains(normalized);
+        }
+        return false;
+    }
+
     public static boolean isTimerTag(String plain) {
         return plain != null && TIMER_PATTERN.matcher(plain).find();
     }
 
     public static String stripFormatting(String input) {
         if (input == null || input.isEmpty()) return "";
-        return input.replaceAll("§[0-9a-fk-orA-FK-OR]", "");
+        return FORMATTING_CODE.matcher(input).replaceAll("");
     }
 
     public static String normalize(String input) {
